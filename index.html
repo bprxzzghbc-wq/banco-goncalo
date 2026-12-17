@@ -760,6 +760,119 @@ input.switch-toggle:checked::before{transform:translateX(18px);}
   outline:none;border-color:var(--brand-a) !important;box-shadow:0 0 0 3px rgba(108,76,241,0.15);
 }
 
+/* ==================================================================
+   RESUMO ANUAL (Wrapped) — estilo sóbrio, tipo relatório de banco
+   ================================================================== */
+#wrapped{
+  position:fixed;inset:0;z-index:250;display:none;align-items:center;justify-content:center;
+  background:#050507;color:#F4F3F7;font-family:'Inter',sans-serif;
+  -webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:contain;
+  font-variant-numeric:tabular-nums;
+}
+#wrapped.open{display:flex;}
+.wr-stage{
+  position:relative;width:100%;height:100%;max-width:460px;overflow:hidden;
+  background:#0C0C10;--wr-ac:#8FA8FF;
+}
+.wr-stage::before{
+  content:'';position:absolute;inset:0;pointer-events:none;transition:background .8s ease;
+  background:radial-gradient(120% 60% at 100% 0%, color-mix(in srgb,var(--wr-ac) 34%,transparent) 0%, transparent 62%),
+             radial-gradient(90% 50% at 0% 100%, color-mix(in srgb,var(--wr-ac) 16%,transparent) 0%, transparent 70%);
+}
+@media (min-width:600px){
+  .wr-stage{height:min(92vh,860px);aspect-ratio:9/16;width:auto;border-radius:22px;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.7);}
+}
+.wr-barras{position:absolute;top:0;left:0;right:0;display:flex;gap:3px;padding:max(12px,env(safe-area-inset-top)) 16px 0;z-index:5;}
+.wr-barra{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden;}
+.wr-barra i{display:block;height:100%;width:0;background:rgba(255,255,255,.9);}
+.wr-topo{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 12px);left:20px;right:12px;display:flex;align-items:center;justify-content:space-between;z-index:6;}
+.wr-marca{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);}
+.wr-acoes{display:flex;gap:6px;}
+.wr-acoes button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.wr-slide{position:absolute;inset:0;padding:86px 26px 40px;display:flex;flex-direction:column;justify-content:center;z-index:2;}
+.wr-in{opacity:0;transform:translateY(10px);animation:wrEntra .6s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0s);}
+@keyframes wrEntra{to{opacity:1;transform:none;}}
+.wr-sec{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--wr-ac);margin-bottom:14px;}
+.wr-kicker{font-size:15px;color:rgba(255,255,255,.72);line-height:1.45;margin-bottom:6px;}
+.wr-titulo{font-family:'Sora',sans-serif;font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.02em;}
+.wr-gigante{font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(40px,12.5vw,58px);line-height:1.02;letter-spacing:-.035em;margin:2px 0 12px;}
+@media (min-width:600px){.wr-gigante{font-size:54px;}}
+.wr-texto{font-size:14px;line-height:1.55;color:rgba(255,255,255,.72);}
+.wr-texto b{color:#fff;font-weight:600;}
+.wr-ac{color:var(--wr-ac);}
+.wr-sep{height:1px;background:rgba(255,255,255,.09);margin:18px 0;}
+.wr-tabela{display:flex;flex-direction:column;margin-top:14px;}
+.wr-tl{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.wr-tl:last-child{border-bottom:none;}
+.wr-tl .n{font-size:12px;color:rgba(255,255,255,.4);width:16px;}
+.wr-tl .m{flex:1;min-width:0;}
+.wr-tl .t{font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wr-tl .s{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:2px;}
+.wr-tl .v{font-family:'Sora',sans-serif;font-weight:500;font-size:14px;white-space:nowrap;}
+.wr-tl .p{font-size:11.5px;color:rgba(255,255,255,.45);width:38px;text-align:right;}
+.wr-bar-h{height:3px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden;}
+.wr-bar-h i{display:block;height:100%;width:0;background:var(--wr-ac);transition:width 1.1s cubic-bezier(.22,1,.36,1);}
+.wr-colunas{display:flex;align-items:flex-end;gap:5px;height:150px;margin:20px 0 6px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:0;}
+.wr-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+.wr-col i{display:block;width:100%;border-radius:3px 3px 0 0;background:rgba(255,255,255,.16);height:0;transition:height 1s cubic-bezier(.22,1,.36,1);}
+.wr-col.dest i{background:var(--wr-ac);}
+.wr-col-lbl{display:flex;gap:5px;margin-bottom:14px;}
+.wr-col-lbl span{flex:1;text-align:center;font-size:10px;color:rgba(255,255,255,.45);}
+.wr-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:14px;border-top:1px solid rgba(255,255,255,.09);}
+.wr-kpi{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.09);}
+.wr-kpi:nth-child(odd){padding-right:12px;}
+.wr-kpi:nth-child(even){padding-left:14px;border-left:1px solid rgba(255,255,255,.09);}
+.wr-kpi.full{grid-column:1/-1;padding-left:0;border-left:none;}
+.wr-kpi .l{font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+.wr-kpi .v{font-family:'Sora',sans-serif;font-weight:600;font-size:20px;margin-top:5px;letter-spacing:-.02em;}
+.wr-kpi .s{font-size:11.5px;color:rgba(255,255,255,.55);margin-top:3px;line-height:1.35;word-break:break-word;}
+.wr-anos{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;}
+.wr-anos button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 15px;font-weight:500;font-size:12.5px;cursor:pointer;background:transparent;color:#fff;}
+.wr-anos button.ativo{background:#fff;color:#0C0C10;border-color:#fff;}
+.wr-botoes{display:flex;flex-direction:column;gap:8px;margin-top:22px;}
+.wr-btn{border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px 18px;font-weight:600;font-size:13.5px;cursor:pointer;background:transparent;color:#fff;font-family:'Inter',sans-serif;}
+.wr-btn.pri{background:#fff;color:#0C0C10;border-color:#fff;}
+.wr-dica{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.4);z-index:3;pointer-events:none;}
+.wr-extrato{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px 18px 4px;background:rgba(255,255,255,.025);}
+.wr-extrato .cab{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.09);}
+.wr-extrato .cab b{font-family:'Sora',sans-serif;font-weight:600;font-size:16px;}
+.wr-extrato .cab span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);}
+.wr-extrato .ln{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;}
+.wr-extrato .ln:last-child{border-bottom:none;}
+.wr-extrato .ln span:first-child{color:rgba(255,255,255,.6);}
+.wr-extrato .ln span:last-child{font-family:'Sora',sans-serif;font-weight:500;white-space:nowrap;}
+.wr-cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px;}
+.wr-cmp th{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);text-align:right;padding:6px 0 6px 8px;border:none;}
+.wr-cmp td{text-align:right;padding:8px 0 8px 8px;border-top:1px solid rgba(255,255,255,.08);font-family:'Sora',sans-serif;font-weight:500;color:#F4F3F7;background:none;}
+.wr-cmp td:first-child,.wr-cmp th:first-child{text-align:left;padding-left:0;font-family:'Inter',sans-serif;color:rgba(255,255,255,.65);font-weight:400;}
+/* banner na aba Saldos */
+#wrapped-banner{
+  display:none;position:relative;overflow:hidden;cursor:pointer;margin-bottom:6px;
+  border-radius:var(--radius-m);padding:14px 90px 14px 16px;color:#F4F3F7;
+  background:#0E0E13;border:1px solid rgba(255,255,255,.06);box-shadow:var(--shadow-sm);
+}
+#wrapped-banner::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 120% at 100% 0%,rgba(143,168,255,.22),transparent 60%);}
+#wrapped-banner .wb-t{font-family:'Sora',sans-serif;font-weight:600;font-size:14.5px;position:relative;z-index:1;}
+#wrapped-banner .wb-s{font-size:11.5px;color:rgba(255,255,255,.6);margin-top:3px;position:relative;z-index:1;}
+#wrapped-banner .wb-go{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:600;z-index:1;}
+body.modo-computador #wrapped-banner{background:#fff !important;color:var(--text) !important;border:1px solid var(--line);border-radius:0;}
+body.modo-computador #wrapped-banner::after{display:none;}
+body.modo-computador #wrapped-banner .wb-s{color:var(--muted);}
+body.modo-computador #wrapped-banner .wb-go{background:var(--brand-a);color:#fff;border-radius:0;border:none;}
+@media (max-height:700px){
+  .wr-slide{padding-top:68px;padding-bottom:22px;}
+  .wr-titulo{font-size:26px;}
+  .wr-tl{padding:8px 0;}
+  .wr-kpi{padding:10px 0;}
+  .wr-colunas{height:110px;}
+  .wr-botoes{margin-top:14px;}
+  .wr-btn{padding:11px 16px;}
+  .wr-extrato .ln{padding:8px 0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .wr-in{animation:none !important;opacity:1;transform:none;}
+}
+
 @keyframes adminTabFade{ 0%{opacity:0;transform:translateY(5px);} 100%{opacity:1;transform:translateY(0);} }
 .admin-tab-fade{animation:adminTabFade .28s cubic-bezier(.22,1,.36,1);}
 </style>
@@ -788,6 +901,7 @@ try{if(JSON.parse(localStorage.getItem('modoComputador')||'false')){document.bod
 </div>
 <div style="display:flex;gap:8px;">
 <button class="icon-btn" onclick="abrirCores()" title="Personalizar cores" aria-label="Personalizar cores">⚙</button>
+<button class="icon-btn" id="btn-wrapped-topbar" onclick="abrirWrapped()" title="Wrapped do ano" aria-label="Abrir o Wrapped do ano">📊</button>
 <button class="icon-btn" id="btn-wishlist-topbar" onclick="abrirWishlist()" title="Wishlist" aria-label="Abrir wishlist">⭐</button>
 <button class="icon-btn" onclick="toggleDark()" title="Alternar tema">◐</button>
 </div>
@@ -814,6 +928,11 @@ try{if(JSON.parse(localStorage.getItem('modoComputador')||'false')){document.bod
  
 <!-- SALDOS -->
 <div class="tab-panel" id="panel-saldos">
+<div id="wrapped-banner" onclick="abrirWrapped(Number(this.dataset.ano)||undefined)" role="button" aria-label="Abrir o Wrapped do ano">
+<div class="wb-t" id="wb-titulo">O teu Wrapped está pronto</div>
+<div class="wb-s" id="wb-sub">Bora ver como correu o teu ano 👀</div>
+<span class="wb-go">Ver</span>
+</div>
 <div class="section-head">
 <div class="section-title"><span id="txt-icon-contas" class="ttl-icon"></span><span id="txt-st-contas">As tuas contas</span> <span id="total-contas-span" style="color:var(--muted);font-weight:500;font-size:12px;"></span></div>
 <button class="wallet-toggle" id="wallet-view-btn" onclick="toggleWalletView()" title="Alternar vista" aria-label="Alternar entre vista horizontal e vertical">⇄</button>
@@ -2082,6 +2201,19 @@ try{if(JSON.parse(localStorage.getItem('modoComputador')||'false')){document.bod
 <div id="lock-keypad" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;"></div>
 <button class="btn-main" id="lock-desbloquear-btn" onclick="tentarDesbloquear()">Desbloquear</button>
 <button class="sheet-btn" id="lock-face-id-btn" style="width:100%;margin-top:8px;display:none;" onclick="tentarDesbloqueioFaceId(false)">🙂 Desbloquear com Face ID</button>
+</div>
+</div>
+
+<!-- WRAPPED do ano: calculado com os dados deste dispositivo -->
+<div id="wrapped" role="dialog" aria-modal="true" aria-label="Wrapped do ano">
+<div class="wr-stage" id="wr-stage">
+<div class="wr-barras" id="wr-barras"></div>
+<div class="wr-topo">
+<div class="wr-marca">Gonçalo Banco · Wrapped</div>
+<div class="wr-acoes"><button onclick="partilharWrapped()" title="Guardar imagem" aria-label="Guardar imagem">↓</button><button onclick="fecharWrapped()" title="Fechar" aria-label="Fechar">✕</button></div>
+</div>
+<div id="wr-conteudo"></div>
+<div class="wr-dica" id="wr-dica">Toca à direita para avançar · à esquerda para recuar · mantém para pausar</div>
 </div>
 </div>
 
@@ -3871,7 +4003,8 @@ const iaCapacidades=[
   {grupo:'Wishlist',exemplos:['adiciona X à wishlist','quantos itens tenho na wishlist','escolhe um item da wishlist por mim']},
   {grupo:'Aparência geral',exemplos:['ativa o modo escuro','ativa o modo claro']},
   {grupo:'Segurança',exemplos:['bloqueia a app agora','define um novo pin']},
-  {grupo:'Diversão',exemplos:['faz confetti','toca um som']}
+  {grupo:'Diversão',exemplos:['faz confetti','toca um som']},
+  {grupo:'Wrapped',exemplos:['mostra o meu wrapped','resumo do ano']}
 ];
 function iaListarAjuda(){
   return 'Aqui está o que eu sei fazer, por categoria:\n\n'+iaCapacidades.map(c=>`• ${c.grupo}: ${c.exemplos.map(e=>'"'+e+'"').join(', ')}`).join('\n');
@@ -3924,6 +4057,7 @@ const iaIndiceLocais=[
   {label:'Histórico de simulação',keywords:['histórico de simulação','historico de simulacao','simulações guardadas','simulacoes guardadas'],ir:()=>{ irParaAba('plano'); mudarPlanoModoView('simulacao'); setTimeout(()=>abrirHistoricoSimulacao(),200); }},
   {label:'Face ID',keywords:['face id','faceid','biometria','desbloquear com a cara','reconhecimento facial'],ir:()=>{ abrirCores(); mudarAdminTab('ferramentas'); setTimeout(()=>{ const el=document.getElementById('ferr-btn-face-id'); if(el) destacarElemento(el); },200); }},
   {label:'Saldo médio diário',keywords:['saldo médio diário','saldo medio diario','média diária','media diaria'],ir:()=>abrirSaldoMedio()},
+  {label:'Wrapped do ano',keywords:['wrapped','resumo anual','resumo do ano','balanço do ano','retrospetiva','o meu ano'],ir:()=>abrirWrapped()},
   {label:'Carteira (modo Apple Wallet)',keywords:['carteira','apple wallet','wallet','cartão azul','cartao azul','maçã','maca apple'],ir:()=>abrirCarteiraApple()}
 ];
 function pontuarLocal(t,local){
@@ -3951,6 +4085,9 @@ function processarComandoIA(textoOriginal){
   if(/^(ol[áa]|oi|boa tarde|bom dia|boa noite|hey)(\s|$|!|\?)/.test(t)) return 'Olá! Sou o assistente da app. Escreve "ajuda" para veres tudo o que sei fazer, ou pede-me diretamente para mudar alguma coisa — até consigo levar-te diretamente a qualquer parte da app.';
   if(/obrigad[oa]|valeu|fixe,? obrigad/.test(t)) return 'De nada! Sempre que precisares, estou aqui. 🙂';
   if(/^(ajuda|help|o que consegues fazer|o que sabes fazer|capacidades)\b/.test(t)) return iaListarAjuda()+'\n\nTambém consigo "teletransportar-te": pede-me, por exemplo, "leva-me para os recorrentes" ou "onde está o bloqueio por PIN" e eu levo-te lá diretamente e destaco o sítio certo.';
+
+  /* -- resumo anual (Wrapped) -- */
+  if(/wrapped|resumo (do )?(meu )?ano|resumo anual|balan[çc]o (do|anual)|retrospetiva/.test(t)){ abrirWrapped(); return 'Abri o teu Wrapped. Toca à direita para avançar.'; }
 
   /* -- "teletransporte" explícito: pedidos claros de navegação levam logo ao índice de locais -- */
   const gatilhoTeleporte=/^(leva[- ]?me|vai[- ]?me|leva[- ]?nos|mostra[- ]?me onde|onde (fica|est[áa]|est[ãa]o|posso|consigo)|encontra|aponta|indica|abre[- ]?me|preciso de encontrar|quero ir para|quero ver)/;
@@ -4899,8 +5036,13 @@ const versoesApp=[
       {categoria:'Planeamento',pontos:['Os valores da tabela de planeamento passaram a ser editáveis diretamente, célula a célula.']}
     ]},
   {id:'atual',label:'Atual',resumo:'A versão mais completa até hoje — praticamente uma app nova.',
-    novidades:['Bloqueio por PIN com 20+ opções (tentativas máximas, dica, som, confetti, teclado embaralhado, bloqueio à meia-noite, histórico...)','Janelas flutuantes arrastáveis e redimensionáveis (estilo iPad) em quase todas as abas ampliadas','Aba "Editar" para personalizar todos os textos e secções da app, com pré-visualização','Percentagem de cumprimento do planeamento, ligada automaticamente aos movimentos reais','Wishlist com fotos, prioridade, link e como janela flutuante','Resumo Mensal e Planeamento redesenhados com destaque do mês atual e tendências','Centenas de opções de personalização (cores, estilo, diversão, notas)','Esta janela de Novidades, com histórico e comparação entre versões'],
+    novidades:['Wrapped do ano: o balanço do teu ano em ecrã inteiro, calculado com os dados de cada dispositivo','Bloqueio por PIN com 20+ opções (tentativas máximas, dica, som, confetti, teclado embaralhado, bloqueio à meia-noite, histórico...)','Janelas flutuantes arrastáveis e redimensionáveis (estilo iPad) em quase todas as abas ampliadas','Aba "Editar" para personalizar todos os textos e secções da app, com pré-visualização','Percentagem de cumprimento do planeamento, ligada automaticamente aos movimentos reais','Wishlist com fotos, prioridade, link e como janela flutuante','Resumo Mensal e Planeamento redesenhados com destaque do mês atual e tendências','Centenas de opções de personalização (cores, estilo, diversão, notas)','Esta janela de Novidades, com histórico e comparação entre versões'],
     detalhes:[
+      {categoria:'Wrapped do ano',pontos:[
+        'Novo resumo do ano em ecrã inteiro, em formato de stories: saldo no início vs fim do ano por conta, planeamento vs realidade, receitas e de onde vieram, despesas próprias, taxa de poupança, despesas pagas pela família, categorias, onde gastas com mais frequência, maiores movimentos, evolução mensal, hábitos de consumo, despesas recorrentes, património e perfil financeiro.',
+        'Tudo é calculado na hora a partir dos dados guardados em cada dispositivo — não altera nenhum valor.',
+        'Imagem final com o resumo para guardar ou partilhar, botão 📊 no topo, aviso na aba Saldos em dezembro e janeiro, e o assistente abre-o quando lhe pedes "o meu wrapped".'
+      ]},
       {categoria:'Segurança e bloqueio por PIN',pontos:[
         'Comprimento mínimo do PIN configurável (4, 5 ou 6 dígitos) e confirmação dupla obrigatória ao definir um novo PIN.',
         'Opção de mostrar o PIN em texto simples enquanto o escreves, em vez de pontos escondidos.',
@@ -6361,6 +6503,7 @@ function importarDados(file){
       if(data.recorrentes) recorrentes=data.recorrentes;
       if(data.cores) aplicarCores(data.cores.a,data.cores.b,data.cores.pos,data.cores.neg);
       renderWallet(); fillSelects(); render(); renderRecorrentes(); salvarTudo();
+      try{ atualizarBannerWrapped(); }catch(e){}
       showToast('Dados importados com sucesso');
     }catch(err){
       showToast('Ficheiro inválido','⚠️');
@@ -6897,6 +7040,770 @@ try{
   aplicarLabelsComputador(modoComputador);
 }catch(e){ console.error('modo computador inicial falhou',e); }
 
+/* ==================================================================
+   WRAPPED — motor de cálculo
+   Tudo é calculado na hora a partir dos dados guardados NESTE
+   dispositivo (movimentos + abas do localStorage). Só lê, nunca grava.
+   ================================================================== */
+const wrappedContasExtra=(typeof extras!=='undefined')?extras:['Avô','Pais'];
+const wrappedRegexTransferencia=/\b(troca|toca) de moedas\b|movimento para a conta/;
+function wrappedNorm(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[’'`´]/g,'').replace(/\s+/g,' ').trim();
+}
+/* "artistas" do teu ano: sítios / coisas onde gastas. A ordem importa (o 1.º que encaixa ganha). */
+const wrappedLugares=[
+  {nome:'Ralph Lauren',emoji:'🐎',cat:'Compras',re:/ralph|\bpolo\b/},
+  {nome:'Golden Goose',emoji:'⭐',cat:'Compras',re:/golden goose/},
+  {nome:'Birkenstock',emoji:'🩴',cat:'Compras',re:/birken/},
+  {nome:'Lacoste',emoji:'🐊',cat:'Compras',re:/lacoste/},
+  {nome:'Tommy Hilfiger',emoji:'🧥',cat:'Compras',re:/tommy/},
+  {nome:'Goyard',emoji:'👜',cat:'Compras',re:/goyard/},
+  {nome:"McDonald's",emoji:'🍟',cat:'Comida',re:/mc ?donald|big ?mac|bigmac|\bmc\b|\bmac\b/},
+  {nome:'Burger King',emoji:'🍔',cat:'Comida',re:/burger king|\bbk\b|big king/},
+  {nome:'Açaí',emoji:'🫐',cat:'Comida',re:/acai/},
+  {nome:'Francesinha',emoji:'🥪',cat:'Comida',re:/frances+inha/},
+  {nome:'Pizza',emoji:'🍕',cat:'Comida',re:/pizza/},
+  {nome:'KFC',emoji:'🍗',cat:'Comida',re:/\bkfc\b/},
+  {nome:'Taco Bell',emoji:'🌮',cat:'Comida',re:/taco bell/},
+  {nome:'Pastelaria',emoji:'🥐',cat:'Comida',re:/\bnatas?\b|croa?s+a?i?n|croissant|coxinha|croquete|bolo de arroz|pastel|folhado|donut|misto|bolinha|brigantino|galete|pao de|crepe|panqueca/},
+  {nome:'Gelados',emoji:'🍦',cat:'Comida',re:/gelado|corneto|magno|magnum|granizado|milkshake|shake|cheesecake|chesecake/},
+  {nome:'Água',emoji:'💧',cat:'Comida',re:/\bagua/},
+  {nome:'Pingo Doce',emoji:'🛒',cat:'Comida',re:/pingo doce/},
+  {nome:'Continente',emoji:'🛒',cat:'Comida',re:/continente|mercadona|carfour|carrefour/},
+  {nome:'Explicações',emoji:'📚',cat:'Outros',fixo:true,re:/explica/},
+  {nome:'Ginásio',emoji:'🏋️',cat:'Outros',fixo:true,re:/ginasio/},
+  {nome:'Netflix',emoji:'🎬',cat:'Outros',fixo:true,re:/netflix/},
+  {nome:'Claude',emoji:'🤖',cat:'Outros',fixo:true,re:/\bclaude\b/},
+  {nome:'Cabeleireiro',emoji:'💈',cat:'Outros',fixo:true,re:/cabeleir/},
+  {nome:'Piscina',emoji:'🏊',cat:'Lazer',re:/piscina/},
+  {nome:'Robux',emoji:'🎮',cat:'Lazer',re:/robux/}
+];
+const wrappedFontes=[
+  {id:'negocio',nome:'Negócio dos recursos',emoji:'📈',re:/recurso|dossi|venda|vendid|teste|relatorio|rumo a/},
+  {id:'mesada',nome:'Mesada',emoji:'🗓️',re:/mesada/},
+  {id:'trabalho',nome:'Trabalho e poupanças',emoji:'💼',re:/trabalho|poupanc/},
+  {id:'familia',nome:'Família e prendas',emoji:'🎁',re:/\bav[oó]|\btio\b|\btia\b|\bmae\b|\bpai\b|torre|prenda|presente|aniversario|natal|pascoa|fada dos dentes|laurite|deu/},
+  {id:'achados',nome:'Achados e trocos',emoji:'🪙',re:/encontr|aleatori|perdid|moeda|resto|sobra|devolu|\bdo jantar\b/},
+];
+const wrappedDiasSemana=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const wrappedMesesNomes=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+function wrappedLugarDe(desc){
+  const n=wrappedNorm(desc);
+  for(const l of wrappedLugares){ if(l.re.test(n)) return l; }
+  return null;
+}
+function wrappedCategoriaDe(x,lugar){
+  if(x.categoria) return x.categoria;
+  if(lugar) return lugar.cat;
+  return 'Outros';
+}
+function wrappedFonteDe(desc){
+  const n=wrappedNorm(desc);
+  for(const f of wrappedFontes){ if(f.re.test(n)) return f; }
+  return {id:'outros',nome:'Outras entradas',emoji:'✨'};
+}
+
+/* devolve os anos que têm movimentos neste dispositivo (mais recente primeiro) */
+function wrappedAnosDisponiveis(movs){
+  const anos=new Set();
+  Object.keys(movs||{}).forEach(m=>{ if(/^\d{4}-\d{2}$/.test(m) && (movs[m]||[]).length) anos.add(+m.slice(0,4)); });
+  return [...anos].sort((a,b)=>b-a);
+}
+
+function calcularWrapped(movs,abasAtuais,ano,opcoes){
+  opcoes=opcoes||{};
+  const esconderDela=!!opcoes.esconderDela;
+  const escondida=n=>esconderDela && String(n||'').toLowerCase()==='dela';
+  const extra=n=>wrappedContasExtra.includes(n);
+
+  /* 1. junta todos os movimentos do ano */
+  const lista=[];
+  Object.keys(movs||{}).forEach(m=>{
+    if(!m.startsWith(String(ano))) return;
+    (movs[m]||[]).forEach(x=>{
+      if(!x || escondida(x.aba)) return;
+      const valor=Math.abs(Number(x.valor)||0);
+      if(!valor) return;
+      const data=(x.data && /^\d{4}-\d{2}-\d{2}/.test(x.data)) ? x.data.slice(0,10) : (m+'-01');
+      lista.push({...x,valor,data,mesKey:m,
+        transf:wrappedRegexTransferencia.test(wrappedNorm(x.desc)),
+        extra:extra(x.aba)});
+    });
+  });
+
+  const r={ano,totalMov:lista.length,vazio:lista.length===0};
+  if(r.vazio) return r;
+
+  /* 2. dias com registos e maior sequência de dias seguidos */
+  const dias=[...new Set(lista.map(x=>x.data))].sort();
+  r.diasComRegisto=dias.length;
+  let melhorSeq=1,seq=1;
+  for(let i=1;i<dias.length;i++){
+    const diff=Math.round((new Date(dias[i])-new Date(dias[i-1]))/86400000);
+    seq = diff===1 ? seq+1 : 1;
+    if(seq>melhorSeq) melhorSeq=seq;
+  }
+  r.maiorSequencia=melhorSeq;
+  r.primeiroDia=dias[0];
+
+  /* 3. entradas e saídas (sem trocas de moedas internas) */
+  const reais=lista.filter(x=>!x.transf);
+  const gastos=reais.filter(x=>x.tipo==='gasto');
+  const ganhos=reais.filter(x=>x.tipo==='ganho');
+  const gastosProprios=gastos.filter(x=>!x.extra);
+  const ganhosProprios=ganhos.filter(x=>!x.extra);
+  const soma=a=>a.reduce((s,x)=>s+x.valor,0);
+  r.entrou=soma(ganhosProprios);
+  r.saiuBolso=soma(gastosProprios);
+  r.liquido=r.entrou-r.saiuBolso;
+  r.gastoTotal=soma(gastos);
+  r.nGastos=gastos.length;
+  r.nGanhos=ganhosProprios.length;
+
+  /* patrocinadores (Pais / Avô): o que pagaram por ti, menos o que lá registaste como entrada */
+  r.patrocinadores=wrappedContasExtra.map(n=>{
+    const g=soma(gastos.filter(x=>x.aba===n));
+    const e=soma(ganhos.filter(x=>x.aba===n));
+    return {nome:n,valor:Math.max(0,g-e),vezes:gastos.filter(x=>x.aba===n).length};
+  }).filter(p=>p.valor>0).sort((a,b)=>b.valor-a.valor);
+  r.patrocinadoTotal=r.patrocinadores.reduce((s,p)=>s+p.valor,0);
+
+  /* 4. de onde veio o dinheiro */
+  const fontes={};
+  ganhosProprios.forEach(x=>{
+    const f=wrappedFonteDe(x.desc);
+    if(!fontes[f.id]) fontes[f.id]={...f,valor:0,vezes:0};
+    fontes[f.id].valor+=x.valor; fontes[f.id].vezes++;
+  });
+  r.fontes=Object.values(fontes).sort((a,b)=>b.valor-a.valor);
+  r.fonteTop=r.fontes[0]||null;
+
+  /* 5. categorias e "lugares" (top artistas) */
+  const cats={}, lugares={};
+  gastos.forEach(x=>{
+    const l=wrappedLugarDe(x.desc);
+    const c=wrappedCategoriaDe(x,l);
+    if(!cats[c]) cats[c]={nome:c,valor:0,vezes:0};
+    cats[c].valor+=x.valor; cats[c].vezes++;
+    const nome=l?l.nome:(String(x.desc||'').trim().replace(/\s+/g,' ').slice(0,26)||'Sem descrição');
+    const chave=l?l.nome:wrappedNorm(nome);
+    if(!lugares[chave]) lugares[chave]={nome:l?l.nome:nome.charAt(0).toUpperCase()+nome.slice(1),emoji:l?l.emoji:'🧾',fixo:!!(l&&l.fixo),valor:0,vezes:0,maior:0};
+    lugares[chave].valor+=x.valor; lugares[chave].vezes++;
+    lugares[chave].maior=Math.max(lugares[chave].maior,x.valor);
+  });
+  r.categorias=Object.values(cats).sort((a,b)=>b.valor-a.valor);
+  r.categoriaTop=r.categorias[0]||null;
+  const todosLugares=Object.values(lugares);
+  r.topLugares=todosLugares.filter(l=>!l.fixo && l.vezes>1).sort((a,b)=>b.vezes-a.vezes||b.valor-a.valor).slice(0,5);
+  if(r.topLugares.length===0) r.topLugares=todosLugares.filter(l=>!l.fixo).sort((a,b)=>b.valor-a.valor).slice(0,5);
+  r.lugarTop=r.topLugares[0]||null;
+  if(r.lugarTop){
+    const diasAno=(ano===new Date().getFullYear())
+      ? Math.max(1,Math.round((new Date()-new Date(ano,0,1))/86400000)+1) : 365;
+    r.lugarTop.cadaXDias=Math.max(1,Math.round(diasAno/r.lugarTop.vezes));
+    r.lugarTop.media=r.lugarTop.valor/r.lugarTop.vezes;
+  }
+  /* investir em ti: explicações, ginásio... */
+  r.investir=todosLugares.filter(l=>['Explicações','Ginásio'].includes(l.nome)).sort((a,b)=>b.valor-a.valor);
+  r.investirTotal=r.investir.reduce((s,l)=>s+l.valor,0);
+  r.subscricoes=todosLugares.filter(l=>['Netflix','Claude'].includes(l.nome));
+
+  /* 6. recordes */
+  const porValor=[...gastos].sort((a,b)=>b.valor-a.valor);
+  r.maiorGasto=porValor[0]||null;
+  r.maiorGastoBolso=[...gastosProprios].sort((a,b)=>b.valor-a.valor)[0]||null;
+  r.menorGasto=porValor[porValor.length-1]||null;
+  r.maiorEntrada=[...ganhosProprios].sort((a,b)=>b.valor-a.valor)[0]||null;
+
+  /* 7. mês a mês */
+  r.meses=wrappedMesesNomes.map((nome,i)=>{
+    const key=ano+'-'+String(i+1).padStart(2,'0');
+    const doMes=reais.filter(x=>x.data.slice(0,7)===key);
+    const g=soma(doMes.filter(x=>x.tipo==='gasto'));
+    const e=soma(doMes.filter(x=>x.tipo==='ganho'&&!x.extra));
+    const gb=soma(doMes.filter(x=>x.tipo==='gasto'&&!x.extra));
+    return {nome,key,gastos:g,entrou:e,liquido:e-gb,temDados:doMes.length>0};
+  });
+  const comDados=r.meses.filter(m=>m.temDados);
+  r.mesMaisGastador=[...comDados].sort((a,b)=>b.gastos-a.gastos)[0]||null;
+  r.mesMaisPoupado=[...comDados].sort((a,b)=>b.liquido-a.liquido)[0]||null;
+  r.mesesComDados=comDados.length;
+
+  /* 8. dia da semana */
+  const porDia=[0,0,0,0,0,0,0], valorDia=[0,0,0,0,0,0,0];
+  gastos.forEach(x=>{ const d=new Date(x.data+'T12:00:00').getDay(); porDia[d]++; valorDia[d]+=x.valor; });
+  const iDia=porDia.indexOf(Math.max(...porDia));
+  r.diaFavorito={nome:wrappedDiasSemana[iDia],vezes:porDia[iDia],valor:valorDia[iDia]};
+  r.porDia=porDia;
+
+  /* 9. personalidade */
+  const comidaN=gastos.filter(x=>wrappedCategoriaDe(x,wrappedLugarDe(x.desc))==='Comida').length;
+  const comprasV=soma(gastos.filter(x=>wrappedCategoriaDe(x,wrappedLugarDe(x.desc))==='Compras'));
+  const negocioV=(fontes.negocio&&fontes.negocio.valor)||0;
+  const personas=[
+    {id:'empreendedor',emoji:'🚀',nome:'O Empreendedor',
+      texto:'Fizeste o teu próprio dinheiro. Grande parte do que entrou veio do teu negócio — isto não é mesada, é faturação.',
+      score:r.entrou>0?negocioV/r.entrou*1.6:0},
+    {id:'foodie',emoji:'🍔',nome:'O Foodie',
+      texto:'O teu dinheiro tem sabor. A maioria dos teus gastos foi comida — e tu sabes exatamente onde ir.',
+      score:gastos.length?comidaN/gastos.length:0},
+    {id:'fashion',emoji:'🧥',nome:'O Fashionista',
+      texto:'Estilo não é barato e tu sabes disso. As compras de roupa pesaram mais do que qualquer outra coisa.',
+      score:r.gastoTotal>0?comprasV/r.gastoTotal*1.1:0},
+    {id:'poupador',emoji:'🐷',nome:'O Poupador',
+      texto:'Entrou muito mais do que saiu do teu bolso. Disciplina de banco suíço.',
+      score:r.entrou>0?Math.max(0,r.liquido/r.entrou)*1.2:0},
+    {id:'patrocinado',emoji:'🤝',nome:'O Bem Patrocinado',
+      texto:'Tens os melhores patrocinadores do país. A família pagou mais por ti do que tu próprio.',
+      score:r.gastoTotal>0?r.patrocinadoTotal/r.gastoTotal*0.9:0}
+  ].sort((a,b)=>b.score-a.score);
+  r.persona=personas[0].score>0.25?personas[0]:{id:'equilibrado',emoji:'⚖️',nome:'O Equilibrado',texto:'Nem oito nem oitenta: gastaste, poupaste e aproveitaste na medida certa.',score:0};
+  r.personaSecundaria=personas[1]&&personas[1].score>0.25?personas[1]:null;
+
+  /* 9b. indicadores extra */
+  r.top3Gastos=porValor.slice(0,3);
+  r.ticketMedio=gastos.length?r.gastoTotal/gastos.length:0;
+  const pequenas=gastos.filter(x=>x.valor<5);
+  r.pequenas={vezes:pequenas.length,valor:soma(pequenas)};
+  r.subscricoesTotal=r.subscricoes.reduce((s,l)=>s+l.valor,0);
+  r.despesaMediaMensal=comDados.length?r.gastoTotal/comDados.length:0;
+  r.bolsoMedioMensal=comDados.length?r.saiuBolso/comDados.length:0;
+  r.taxaPoupanca=r.entrou>0?r.liquido/r.entrou:0;
+  const ativo=((fontes.negocio&&fontes.negocio.valor)||0)+((fontes.trabalho&&fontes.trabalho.valor)||0);
+  r.rendimentoAtivo=ativo;
+  r.rendimentoAtivoPerc=r.entrou>0?ativo/r.entrou:0;
+  r.familiaPerc=r.gastoTotal>0?r.patrocinadoTotal/r.gastoTotal:0;
+  r.mesMenosGastador=[...comDados].sort((a,b)=>a.gastos-b.gastos)[0]||null;
+
+  /* 10. saldo atual (só faz sentido para o ano corrente) */
+  let saldo=0;
+  Object.keys(abasAtuais||{}).forEach(n=>{ if(!escondida(n)) saldo+=Number(abasAtuais[n])||0; });
+  r.saldoAtual=saldo;
+  r.anoCorrente=(ano===new Date().getFullYear());
+
+  /* 11. início do ano vs fim do ano, por conta (reconstruído a partir dos movimentos) */
+  const liquidoConta=(conta,filtroMes)=>{
+    let v=0;
+    Object.keys(movs||{}).forEach(m=>{
+      if(!filtroMes(m)) return;
+      (movs[m]||[]).forEach(x=>{ if(x && x.aba===conta){ const val=Math.abs(Number(x.valor)||0); v+= x.tipo==='gasto'?-val:val; } });
+    });
+    return v;
+  };
+  r.contas=Object.keys(abasAtuais||{}).filter(n=>!escondida(n)).map(n=>{
+    const atual=Number(abasAtuais[n])||0;
+    const fim=atual-liquidoConta(n,m=>m.slice(0,4)>String(ano));
+    const inicio=fim-liquidoConta(n,m=>m.startsWith(String(ano)));
+    return {nome:n,inicio,fim,variacao:fim-inicio};
+  });
+  r.saldoInicio=r.contas.reduce((s,c)=>s+c.inicio,0);
+  r.saldoFim=r.contas.reduce((s,c)=>s+c.fim,0);
+  r.variacaoSaldo=r.saldoFim-r.saldoInicio;
+  r.variacaoSaldoPerc=r.saldoInicio>0?r.variacaoSaldo/r.saldoInicio:null;
+
+  /* 12. planeamento vs realidade (mesma lógica da aba Planeamento: só até ao mês atual) */
+  r.plano=[];
+  const plan=(opcoes.planeamento)||{};
+  if(r.anoCorrente){
+    const mesAtual=new Date().getMonth();
+    Object.keys(plan).filter(n=>!escondida(n)).forEach(conta=>{
+      const linhas=plan[conta]||[];
+      let pE=0,pG=0,rE=0,rG=0,cumpridos=0,avaliados=0;
+      linhas.forEach((l,i)=>{
+        if(i>mesAtual) return;
+        const key=ano+'-'+String(i+1).padStart(2,'0');
+        const doMes=(movs[key]||[]).filter(x=>x&&x.aba===conta);
+        const g=doMes.filter(x=>x.tipo==='gasto').reduce((s,x)=>s+(Number(x.valor)||0),0);
+        const e=doMes.filter(x=>x.tipo==='ganho').reduce((s,x)=>s+(Number(x.valor)||0),0);
+        pE+=Number(l[1])||0; pG+=Number(l[2])||0; rE+=e; rG+=g;
+        avaliados++; if(g<=(Number(l[2])||0)) cumpridos++;
+      });
+      const linhaAtual=linhas[Math.min(mesAtual,linhas.length-1)];
+      r.plano.push({conta,entradasPlan:pE,entradasReal:rE,gastosPlan:pG,gastosReal:rG,
+        saldoPlan:linhaAtual?Number(linhaAtual[3])||0:null,
+        saldoReal:Number((abasAtuais||{})[conta])||0,
+        mesesCumpridos:cumpridos,mesesAvaliados:avaliados,
+        mesNome:linhaAtual?linhaAtual[0]:''});
+    });
+  }
+  return r;
+}
+/* ==================================================================
+   WRAPPED — ecrã tipo "stories"
+   ================================================================== */
+const wrAcentos=['#8FA8FF','#7FD1AE','#E8B86D','#C9A0FF','#F0A08C','#7CC8E0'];
+let wr={slides:[],i:0,dur:6500,elapsed:0,paused:false,raf:null,ultimoT:0,dados:null,ano:null,anos:[],pressInicio:0,pressX:0,pressY:0,aberto:false,overflowAntes:''};
+
+function wrNome(){
+  const el=document.getElementById('txt-nome-topbar');
+  return (el && el.textContent.trim()) || 'Gonçalo';
+}
+function wrDin(v){ return dinheiro(v); }
+function wrDinRedondo(v){
+  const n=Math.round(Number(v)||0).toLocaleString('pt-PT',{useGrouping:separadorMilhares});
+  return moedaPosicao==='depois' ? n+moeda() : moeda()+n;
+}
+function wrPerc(a,b){ return b>0 ? Math.round(a/b*100) : 0; }
+function wrQuemPagou(x){
+  if(!x) return '';
+  if(x.aba==='Pais') return 'pago pelos Pais 😏';
+  if(x.aba==='Avô') return 'pago pelo Avô 😏';
+  return 'da conta '+x.aba;
+}
+function wrDataBonita(d){
+  try{ return new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'long'}); }catch(e){ return d; }
+}
+function wrNum(v,tipo){ return `<span data-wr-num="${Number(v)||0}" data-wr-tipo="${tipo||'int'}">${tipo==='din'?wrDin(0):'0'}</span>`; }
+
+/* ---------- construção dos slides, a partir dos dados deste dispositivo ---------- */
+function wrMaiuscula(t){ t=String(t||'').trim(); return t.charAt(0).toUpperCase()+t.slice(1); }
+function wrPct(x){ return Math.round((Number(x)||0)*100)+'%'; }
+function wrDataCurta(d){
+  try{ return new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}); }catch(e){ return d; }
+}
+function wrPerfil(r){
+  const linhas=[];
+  if(r.taxaPoupanca>0) linhas.push(`🐷 Guardaste <b>${wrPct(r.taxaPoupanca)}</b> de tudo o que entrou`);
+  else linhas.push(`📉 Gastaste mais <b>${wrDin(Math.abs(r.liquido))}</b> do que entrou`);
+  if(r.rendimentoAtivoPerc>=0.2) linhas.push(`💼 Foste tu que ganhaste <b>${wrPct(r.rendimentoAtivoPerc)}</b> do dinheiro que entrou`);
+  if(r.familiaPerc>=0.2) linhas.push(`🤝 A família pagou <b>${wrPct(r.familiaPerc)}</b> do que se gastou contigo`);
+  const nomes={poupador:'Poupador 🐷',empreendedor:'Empreendedor 📈',foodie:'Foodie 🍔',
+    fashion:'Fashionista 🧥',patrocinado:'Bem apoiado 🤝',equilibrado:'Equilibrado ⚖️'};
+  return {nome:nomes[r.persona.id]||'Equilibrado ⚖️',linhas};
+}
+function wrConstruirSlides(r){
+  const S=[];
+  const nome=esc(wrNome());
+  const anos=wr.anos;
+  S.push({id:'intro',html:`
+    <div class="wr-sec wr-in">💸 Wrapped</div>
+    <div class="wr-gigante wr-in" style="--d:.1s;font-size:76px;">${r.ano}</div>
+    <div class="wr-titulo wr-in" style="--d:.2s;font-size:24px;">${nome}, bora ver como correu o teu ano? 👀</div>
+    <div class="wr-texto wr-in" style="--d:.35s;margin-top:14px;">${r.vazio?'Ainda não há movimentos':`Passei a pente fino ${r.totalMov} movimentos`} — tudo calculado com os dados deste dispositivo. Toca à direita para começar.</div>
+    ${anos.length>1?`<div class="wr-anos wr-in" style="--d:.5s">${anos.map(a=>`<button class="${a===r.ano?'ativo':''}" data-wr-ano="${a}">${a}</button>`).join('')}</div>`:''}`});
+
+  if(r.vazio){
+    S.push({id:'vazio',html:`
+      <div class="wr-sec wr-in">🫙 Nada por aqui</div>
+      <div class="wr-titulo wr-in" style="--d:.1s">Ainda não há nada de ${r.ano} neste dispositivo.</div>
+      <div class="wr-texto wr-in" style="--d:.25s;margin-top:12px;">Regista uns movimentos ou importa o teu ficheiro .json e volta cá.</div>`});
+    return S;
+  }
+
+  S.push({id:'atividade',html:`
+    <div class="wr-sec wr-in">📝 Atividade</div>
+    <div class="wr-kicker wr-in">Este ano registaste</div>
+    <div class="wr-gigante wr-in" style="--d:.1s">${wrNum(r.totalMov)}</div>
+    <div class="wr-grid wr-in" style="--d:.3s">
+      <div class="wr-kpi"><div class="l">Dias com registos</div><div class="v">${r.diasComRegisto}</div></div>
+      <div class="wr-kpi"><div class="l">Sequência máxima</div><div class="v">${r.maiorSequencia} dias</div></div>
+      <div class="wr-kpi"><div class="l">Despesas</div><div class="v">${r.nGastos}</div></div>
+      <div class="wr-kpi"><div class="l">Receitas</div><div class="v">${r.nGanhos}</div></div>
+    </div>`});
+
+
+  if(r.contas && r.contas.length){
+    const lbl=r.anoCorrente?'Hoje':'31 dez';
+    const mud=r.contas.filter(c=>Math.abs(c.variacao)>=0.01).sort((a,b)=>Math.abs(b.variacao)-Math.abs(a.variacao)).slice(0,5);
+    S.push({id:'inicio-fim',html:`
+      <div class="wr-sec wr-in">🏦 Início vs fim do ano</div>
+      <div class="wr-kicker wr-in">${r.variacaoSaldo>=0?'Desde janeiro, as tuas contas cresceram':'Desde janeiro, as tuas contas encolheram'}</div>
+      <div class="wr-gigante wr-in" style="--d:.1s">${r.variacaoSaldo>=0?'+':'−'}${wrNum(Math.abs(r.variacaoSaldo),'din')}</div>
+      <div class="wr-grid wr-in" style="--d:.25s">
+        <div class="wr-kpi"><div class="l">1 jan ${r.ano}</div><div class="v">${wrDin(r.saldoInicio)}</div></div>
+        <div class="wr-kpi"><div class="l">${lbl}</div><div class="v wr-ac">${wrDin(r.saldoFim)}</div><div class="s">${r.variacaoSaldoPerc!==null?(r.variacaoSaldo>=0?'+':'')+Math.round(r.variacaoSaldoPerc*100)+'% face ao início':''}</div></div>
+      </div>
+      <div class="wr-tabela">${mud.map((c,i)=>`
+        <div class="wr-tl wr-in" style="--d:${.4+i*.07}s">
+          <div class="m"><div class="t">${esc(c.nome)}</div><div class="s">${wrDinRedondo(c.inicio)} → ${wrDinRedondo(c.fim)}</div></div>
+          <div class="v" style="color:${c.variacao>=0?'#7FD1AE':'#F0A08C'}">${c.variacao>=0?'+':'−'}${wrDin(Math.abs(c.variacao))}</div>
+        </div>`).join('')}</div>
+      <div class="wr-texto wr-in" style="--d:.8s;margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.45);">O saldo de janeiro é calculado a partir dos movimentos, por isso se mexeste num saldo à mão pode não bater certo ao cêntimo.</div>`});
+  }
+
+  if(r.entrou>0){
+    const max=r.fontes[0]?r.fontes[0].valor:1;
+    S.push({id:'receitas',html:`
+      <div class="wr-sec wr-in">💰 O que entrou</div>
+      <div class="wr-kicker wr-in">Este ano entraram nas tuas contas</div>
+      <div class="wr-gigante wr-in" style="--d:.1s">${wrNum(r.entrou,'din')}</div>
+      <div class="wr-tabela">${r.fontes.slice(0,5).map((f,i)=>`
+        <div class="wr-in" style="--d:${.3+i*.08}s;padding:9px 0;">
+          <div style="display:flex;justify-content:space-between;gap:10px;font-size:13.5px;"><span>${esc(f.nome)}</span><span style="font-family:'Sora',sans-serif;">${wrDinRedondo(f.valor)} <span style="color:rgba(255,255,255,.45);font-family:'Inter',sans-serif;font-size:11.5px;margin-left:4px;">${wrPerc(f.valor,r.entrou)}%</span></span></div>
+          <div class="wr-bar-h"><i data-wr-w="${Math.max(2,f.valor/max*100)}"></i></div>
+        </div>`).join('')}</div>`});
+  }
+
+  const negocio=r.fontes.find(f=>f.id==='negocio');
+  const mesada=r.fontes.find(f=>f.id==='mesada');
+  if(negocio && negocio.valor>=Math.max(50,r.entrou*0.15)){
+    const valorMesada=mesada&&mesada.vezes?mesada.valor/mesada.vezes:0;
+    S.push({id:'negocio',html:`
+      <div class="wr-sec wr-in">📈 O teu negócio</div>
+      <div class="wr-kicker wr-in">Com a venda de recursos faturaste</div>
+      <div class="wr-gigante wr-in" style="--d:.1s">${wrNum(negocio.valor,'din')}</div>
+      <div class="wr-texto wr-in" style="--d:.25s">Foi <b>${wrPerc(negocio.valor,r.entrou)}%</b> de tudo o que entrou. Nada mau para um negócio teu. 💼</div>
+      <div class="wr-grid wr-in" style="--d:.4s">
+        <div class="wr-kpi"><div class="l">Vendas</div><div class="v">${negocio.vezes}</div></div>
+        <div class="wr-kpi"><div class="l">Média por registo</div><div class="v">${wrDinRedondo(negocio.valor/negocio.vezes)}</div></div>
+        ${valorMesada>0?`<div class="wr-kpi full"><div class="l">Equivalente em mesadas</div><div class="v">${Math.round(negocio.valor/valorMesada)} meses</div><div class="s">com base numa mesada de ${wrDinRedondo(valorMesada)}</div></div>`:''}
+      </div>`});
+  }
+
+  S.push({id:'balanco',html:`
+    <div class="wr-sec wr-in">⚖️ Balanço</div>
+    <div class="wr-kicker wr-in">${r.liquido>=0?'Tirando o que gastaste, ficaste com':'Este ano gastaste mais do que entrou'}</div>
+    <div class="wr-gigante wr-in" style="--d:.1s">${r.liquido>=0?'+':'−'}${wrNum(Math.abs(r.liquido),'din')}</div>
+    <div class="wr-grid wr-in" style="--d:.3s">
+      <div class="wr-kpi"><div class="l">Receitas</div><div class="v">${wrDinRedondo(r.entrou)}</div></div>
+      <div class="wr-kpi"><div class="l">Despesas próprias</div><div class="v">${wrDinRedondo(r.saiuBolso)}</div></div>
+      <div class="wr-kpi"><div class="l">Taxa de poupança</div><div class="v wr-ac">${r.entrou>0?wrPct(r.taxaPoupanca):'—'}</div></div>
+      <div class="wr-kpi"><div class="l">Despesa própria / mês</div><div class="v">${wrDinRedondo(r.bolsoMedioMensal)}</div></div>
+    </div>
+    <div class="wr-texto wr-in" style="--d:.5s;margin-top:14px;font-size:12.5px;">${r.taxaPoupanca>=0.5?'Guardaste mais de metade do que recebeste. Isso é mesmo bom. 🐷':r.taxaPoupanca>0?'Ainda conseguiste guardar uma parte. Para o ano dá para mais. 💪':'Para o ano é recuperar. 💪'} <span style="color:rgba(255,255,255,.45);">(As trocas de moedas entre contas não contam.)</span></div>`});
+
+
+  if(r.plano && r.plano.length){
+    const tP=r.plano.reduce((s,p)=>s+p.gastosPlan,0), tR=r.plano.reduce((s,p)=>s+p.gastosReal,0);
+    const dif=tR-tP;
+    const cor=v=>v<=0?'#7FD1AE':'#F0A08C';
+    const sinal=v=>(v>0?'+':v<0?'−':'')+wrDinRedondo(Math.abs(v));
+    S.push({id:'plano',html:`
+      <div class="wr-sec wr-in">🎯 Planeamento vs realidade</div>
+      <div class="wr-titulo wr-in" style="--d:.05s">${Math.abs(dif)<1?'Gastaste exatamente o que planeaste. 🎯':dif<0?`Gastaste ${wrDin(-dif)} menos do que tinhas planeado. ✅`:`Passaste ${wrDin(dif)} do que tinhas planeado. 😬`}</div>
+      ${r.plano.map((p,k)=>`
+        <div class="wr-in" style="--d:${.2+k*.2}s;margin-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+            <span style="font-family:'Sora',sans-serif;font-weight:600;font-size:15px;">${esc(p.conta)}</span>
+            <span style="font-size:11.5px;color:rgba(255,255,255,.5);">${p.mesesCumpridos}/${p.mesesAvaliados} meses dentro do orçamento</span>
+          </div>
+          <table class="wr-cmp">
+            <tr><th></th><th>Planeado</th><th>Real</th><th>Dif.</th></tr>
+            <tr><td>Gastos</td><td>${wrDinRedondo(p.gastosPlan)}</td><td>${wrDinRedondo(p.gastosReal)}</td><td style="color:${cor(p.gastosReal-p.gastosPlan)}">${sinal(p.gastosReal-p.gastosPlan)}</td></tr>
+            <tr><td>Entradas</td><td>${wrDinRedondo(p.entradasPlan)}</td><td>${wrDinRedondo(p.entradasReal)}</td><td style="color:${cor(p.entradasPlan-p.entradasReal)}">${sinal(p.entradasReal-p.entradasPlan)}</td></tr>
+            ${p.saldoPlan!==null?`<tr><td>Saldo ${esc(String(p.mesNome).slice(0,3).toLowerCase())}.</td><td>${wrDinRedondo(p.saldoPlan)}</td><td>${wrDinRedondo(p.saldoReal)}</td><td style="color:${cor(p.saldoPlan-p.saldoReal)}">${sinal(p.saldoReal-p.saldoPlan)}</td></tr>`:''}
+          </table>
+        </div>`).join('')}
+      <div class="wr-texto wr-in" style="--d:.8s;margin-top:12px;font-size:11.5px;color:rgba(255,255,255,.45);">Contas feitas até ${esc(r.plano[0].mesNome)}, com os números da aba Planeamento.</div>`});
+  }
+
+  if(r.patrocinadoTotal>0){
+    S.push({id:'familia',html:`
+      <div class="wr-sec wr-in">🤝 Ajuda da família</div>
+      <div class="wr-kicker wr-in">Os pais e o avô pagaram por ti</div>
+      <div class="wr-gigante wr-in" style="--d:.1s">${wrNum(r.patrocinadoTotal,'din')}</div>
+      <div class="wr-texto wr-in" style="--d:.25s">Foi <b>${wrPct(r.familiaPerc)}</b> de tudo o que se gastou contigo este ano. Convém agradecer. 😅</div>
+      <div class="wr-tabela">${r.patrocinadores.map((p,i)=>`
+        <div class="wr-tl wr-in" style="--d:${.4+i*.1}s">
+          <div class="m"><div class="t">${esc(p.nome)}</div><div class="s">${p.vezes} pagamentos</div></div>
+          <div class="v">${wrDin(p.valor)}</div><div class="p">${wrPerc(p.valor,r.patrocinadoTotal)}%</div>
+        </div>`).join('')}</div>`});
+  }
+
+  if(r.categorias.length){
+    const max=r.categorias[0].valor||1;
+    S.push({id:'categorias',html:`
+      <div class="wr-sec wr-in">🧾 Para onde foi o dinheiro</div>
+      <div class="wr-kicker wr-in">No total, gastou-se contigo</div>
+      <div class="wr-gigante wr-in" style="--d:.1s">${wrNum(r.gastoTotal,'din')}</div>
+      <div class="wr-tabela">${r.categorias.slice(0,5).map((c,i)=>`
+        <div class="wr-in" style="--d:${.3+i*.08}s;padding:9px 0;">
+          <div style="display:flex;justify-content:space-between;gap:10px;font-size:13.5px;"><span>${esc(c.nome)} <span style="color:rgba(255,255,255,.45);font-size:11.5px;">· ${c.vezes} mov.</span></span><span style="font-family:'Sora',sans-serif;">${wrDinRedondo(c.valor)} <span style="color:rgba(255,255,255,.45);font-family:'Inter',sans-serif;font-size:11.5px;margin-left:4px;">${wrPerc(c.valor,r.gastoTotal)}%</span></span></div>
+          <div class="wr-bar-h"><i data-wr-w="${Math.max(2,c.valor/max*100)}"></i></div>
+        </div>`).join('')}</div>
+      <div class="wr-texto wr-in" style="--d:.8s;margin-top:12px;font-size:12.5px;">${r.categoriaTop?`A maior fatia foi para <b>${esc(r.categoriaTop.nome)}</b>. `:''}Isto inclui o que a família pagou.</div>`});
+  }
+
+  if(r.topLugares.length){
+    const t=r.lugarTop;
+    S.push({id:'frequencia',html:`
+      <div class="wr-sec wr-in">🔁 Os teus clássicos</div>
+      <div class="wr-titulo wr-in" style="--d:.05s">O teu nº1 foi ${esc(t.nome)}: uma vez a cada ${t.cadaXDias} dia${t.cadaXDias===1?'':'s'}.</div>
+      <div class="wr-tabela">${r.topLugares.map((l,i)=>`
+        <div class="wr-tl wr-in" style="--d:${.2+i*.08}s">
+          <div class="n">${i+1}</div>
+          <div class="m"><div class="t">${esc(l.nome)}</div><div class="s">${l.vezes} vezes · média ${wrDin(l.valor/l.vezes)}</div></div>
+          <div class="v">${wrDinRedondo(l.valor)}</div>
+        </div>`).join('')}</div>`});
+  }
+
+  if(r.top3Gastos.length){
+    S.push({id:'maiores',html:`
+      <div class="wr-sec wr-in">💥 Os maiores gastos</div>
+      <div class="wr-titulo wr-in" style="--d:.05s">As compras que mais pesaram este ano.</div>
+      <div class="wr-tabela">${r.top3Gastos.map((x,i)=>`
+        <div class="wr-tl wr-in" style="--d:${.2+i*.1}s">
+          <div class="n">${i+1}</div>
+          <div class="m"><div class="t">${esc(wrMaiuscula(x.desc))}</div><div class="s">${wrDataCurta(x.data)} · ${esc(x.aba)}</div></div>
+          <div class="v">${wrDin(x.valor)}</div>
+        </div>`).join('')}</div>
+      <div class="wr-grid wr-in" style="--d:.6s">
+        ${r.maiorEntrada?`<div class="wr-kpi"><div class="l">Maior receita</div><div class="v">${wrDinRedondo(r.maiorEntrada.valor)}</div><div class="s">${wrDataCurta(r.maiorEntrada.data)}</div></div>`:''}
+        ${r.maiorGastoBolso?`<div class="wr-kpi"><div class="l">Maior despesa própria</div><div class="v">${wrDinRedondo(r.maiorGastoBolso.valor)}</div><div class="s">${wrDataCurta(r.maiorGastoBolso.data)}</div></div>`:''}
+      </div>`});
+  }
+
+  if(r.mesesComDados>=2){
+    const max=Math.max(...r.meses.map(m=>m.gastos))||1;
+    const g=r.mesMaisGastador, p=r.mesMaisPoupado, b=r.mesMenosGastador;
+    S.push({id:'meses',html:`
+      <div class="wr-sec wr-in">📅 Mês a mês</div>
+      <div class="wr-kicker wr-in">Em média gastou-se por mês</div>
+      <div class="wr-gigante wr-in" style="--d:.1s">${wrNum(r.despesaMediaMensal,'din')}</div>
+      <div class="wr-colunas wr-in" style="--d:.25s">${r.meses.map(m=>`<div class="wr-col ${m.key===g.key?'dest':''}"><i data-wr-h="${m.gastos/max*100}"></i></div>`).join('')}</div>
+      <div class="wr-col-lbl wr-in" style="--d:.25s">${r.meses.map(m=>`<span>${m.nome.charAt(0)}</span>`).join('')}</div>
+      <div class="wr-grid wr-in" style="--d:.45s">
+        <div class="wr-kpi"><div class="l">Mês mais caro</div><div class="v">${esc(g.nome)}</div><div class="s">${wrDin(g.gastos)}</div></div>
+        <div class="wr-kpi"><div class="l">Melhor resultado</div><div class="v">${esc(p.nome)}</div><div class="s">${p.liquido>=0?'+':'−'}${wrDin(Math.abs(p.liquido))}</div></div>
+      </div>`});
+  }
+
+  S.push({id:'habitos',html:`
+    <div class="wr-sec wr-in">🛍️ Os teus hábitos</div>
+    <div class="wr-titulo wr-in" style="--d:.05s">${/s[áa]bado|domingo/.test(r.diaFavorito.nome)?'O':'A'} ${esc(r.diaFavorito.nome)} é o teu dia de gastar.</div>
+    <div class="wr-colunas wr-in" style="--d:.2s;height:110px;">${[1,2,3,4,5,6,0].map(d=>`<div class="wr-col ${wrappedDiasSemana[d]===r.diaFavorito.nome?'dest':''}"><i data-wr-h="${r.porDia[d]/(Math.max(...r.porDia)||1)*100}"></i></div>`).join('')}</div>
+    <div class="wr-col-lbl wr-in" style="--d:.2s">${[1,2,3,4,5,6,0].map(d=>`<span>${wrappedDiasSemana[d].slice(0,3)}</span>`).join('')}</div>
+    <div class="wr-grid wr-in" style="--d:.4s">
+      <div class="wr-kpi"><div class="l">Valor médio por despesa</div><div class="v">${wrDin(r.ticketMedio)}</div></div>
+      <div class="wr-kpi"><div class="l">Despesas abaixo de 5€</div><div class="v">${r.pequenas.vezes}</div><div class="s">somam ${wrDin(r.pequenas.valor)}</div></div>
+    </div>`});
+
+  if(r.investirTotal>0 || r.subscricoesTotal>0){
+    S.push({id:'fixas',html:`
+      <div class="wr-sec wr-in">📚 Coisas fixas</div>
+      <div class="wr-kicker wr-in">Explicações, ginásio e subscrições custaram</div>
+      <div class="wr-gigante wr-in" style="--d:.1s">${wrNum(r.investirTotal+r.subscricoesTotal,'din')}</div>
+      <div class="wr-tabela">${[...r.investir,...r.subscricoes].sort((a,b)=>b.valor-a.valor).map((l,i)=>`
+        <div class="wr-tl wr-in" style="--d:${.3+i*.08}s">
+          <div class="m"><div class="t">${esc(l.nome)}</div><div class="s">${l.vezes} pagamentos · média ${wrDin(l.valor/l.vezes)}</div></div>
+          <div class="v">${wrDin(l.valor)}</div>
+        </div>`).join('')}</div>`});
+  }
+
+  const perfil=wrPerfil(r);
+  S.push({id:'perfil',html:`
+    <div class="wr-sec wr-in">✨ O teu perfil</div>
+    <div class="wr-kicker wr-in">Pelos teus números de ${r.ano}, és…</div>
+    <div class="wr-titulo wr-in" style="--d:.1s;font-size:34px;">${esc(perfil.nome)}</div>
+    <div class="wr-tabela" style="margin-top:18px;">${perfil.linhas.map((l,i)=>`<div class="wr-tl wr-in" style="--d:${.3+i*.12}s"><div class="m"><div class="texto wr-texto" style="font-size:14px;">${l}</div></div></div>`).join('')}</div>`});
+
+  S.push({id:'final',final:true,html:`
+    <div class="wr-extrato wr-in">
+      <div class="cab"><b>${nome}</b><span>Wrapped ${r.ano}</span></div>
+      <div class="ln"><span>Saldo 1 jan → ${r.anoCorrente?'hoje':'31 dez'}</span><span>${wrDinRedondo(r.saldoInicio)} → ${wrDinRedondo(r.saldoFim)}</span></div>
+      ${r.plano&&r.plano.length?`<div class="ln"><span>Gastos vs planeado</span><span>${wrDinRedondo(r.plano.reduce((s,p)=>s+p.gastosReal,0))} / ${wrDinRedondo(r.plano.reduce((s,p)=>s+p.gastosPlan,0))}</span></div>`:''}
+      <div class="ln"><span>Receitas</span><span>${wrDin(r.entrou)}</span></div>
+      <div class="ln"><span>Despesas próprias</span><span>${wrDin(r.saiuBolso)}</span></div>
+      <div class="ln"><span>Resultado</span><span>${r.liquido>=0?'+':'−'}${wrDin(Math.abs(r.liquido))}</span></div>
+      <div class="ln"><span>Taxa de poupança</span><span>${r.entrou>0?wrPct(r.taxaPoupanca):'—'}</span></div>
+      <div class="ln"><span>Pago pela família</span><span>${wrDin(r.patrocinadoTotal)}</span></div>
+      <div class="ln"><span>Movimentos</span><span>${r.totalMov}</span></div>
+    </div>
+    <div class="wr-botoes">
+      <button class="wr-btn pri wr-in" style="--d:.2s" data-wr-acao="partilhar">📤 Guardar / partilhar imagem</button>
+      <button class="wr-btn wr-in" style="--d:.3s" data-wr-acao="repetir">↺ Ver outra vez</button>
+      <button class="wr-btn wr-in" style="--d:.4s" data-wr-acao="fechar">Fechar</button>
+    </div>`});
+  return S;
+}
+
+/* ---------- motor das stories ---------- */
+function abrirWrapped(ano){
+  try{
+    wr.anos=wrappedAnosDisponiveis(movimentos);
+    const atual=new Date().getFullYear();
+    wr.ano = ano || (wr.anos.includes(atual)?atual:(wr.anos[0]||atual));
+    wr.dados=calcularWrapped(movimentos,abas,wr.ano,{esconderDela:ferrEsconderDela,planeamento:(typeof planeamento!=='undefined'?planeamento:{})});
+    wr.slides=wrConstruirSlides(wr.dados);
+  }catch(e){
+    console.error('wrapped falhou',e);
+    showToast('Não foi possível gerar o Wrapped','⚠️');
+    return;
+  }
+  const el=document.getElementById('wrapped');
+  const barras=document.getElementById('wr-barras');
+  barras.innerHTML=wr.slides.map(()=>'<div class="wr-barra"><i></i></div>').join('');
+  if(!wr.aberto){
+    wr.overflowAntes=document.documentElement.style.overflow;
+    document.documentElement.style.overflow='hidden';
+  }
+  el.classList.add('open');
+  wr.aberto=true;
+  gravarJSON('wrappedVisto',wr.ano);
+  atualizarBannerWrapped();
+  wrIrPara(0);
+  cancelAnimationFrame(wr.raf);
+  wr.ultimoT=performance.now();
+  wr.raf=requestAnimationFrame(wrTick);
+}
+function fecharWrapped(){
+  const el=document.getElementById('wrapped');
+  el.classList.remove('open');
+  wr.aberto=false;
+  cancelAnimationFrame(wr.raf);
+  document.documentElement.style.overflow=wr.overflowAntes||'';
+}
+function wrIrPara(i){
+  if(i<0) i=0;
+  if(i>=wr.slides.length){ i=wr.slides.length-1; }
+  wr.i=i; wr.elapsed=0; wr.paused=false;
+  const s=wr.slides[i];
+  const stage=document.getElementById('wr-stage');
+  stage.style.setProperty('--wr-ac',wrAcentos[i%wrAcentos.length]);
+  const cont=document.getElementById('wr-conteudo');
+  cont.innerHTML=`<div class="wr-slide">${s.html}</div>`;
+  document.getElementById('wr-dica').style.display = i===0 ? 'block' : 'none';
+  document.querySelectorAll('#wr-barras .wr-barra i').forEach((b,k)=>{ b.style.width = k<i ? '100%' : '0%'; });
+  /* animações: números a contar e barras a crescer */
+  requestAnimationFrame(()=>{
+    cont.querySelectorAll('[data-wr-w]').forEach(b=>{ b.style.width=b.dataset.wrW+'%'; });
+    cont.querySelectorAll('[data-wr-h]').forEach(b=>{ b.style.height=Math.max(3,+b.dataset.wrH)+'%'; });
+    cont.querySelectorAll('[data-wr-num]').forEach(n=>wrContar(n));
+  });
+  vibrar(8);
+}
+function wrContar(n){
+  const alvo=Number(n.dataset.wrNum)||0, tipo=n.dataset.wrTipo;
+  const inicio=performance.now(), dur=1300;
+  function passo(t){
+    const k=Math.min(1,(t-inicio)/dur), e=1-Math.pow(1-k,3), v=alvo*e;
+    n.textContent = tipo==='din' ? wrDin(v) : Math.round(v).toLocaleString('pt-PT');
+    if(k<1 && wr.aberto) requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+}
+function wrTick(t){
+  if(!wr.aberto) return;
+  const dt=t-wr.ultimoT; wr.ultimoT=t;
+  const s=wr.slides[wr.i];
+  if(!wr.paused && !s.final && !document.hidden){
+    wr.elapsed+=dt;
+    if(wr.elapsed>=wr.dur){ wrIrPara(wr.i+1); }
+  }
+  const barra=document.querySelectorAll('#wr-barras .wr-barra i')[wr.i];
+  if(barra) barra.style.width = s.final ? '100%' : Math.min(100,wr.elapsed/wr.dur*100)+'%';
+  wr.raf=requestAnimationFrame(wrTick);
+}
+function wrSeguinte(){ if(wr.i<wr.slides.length-1) wrIrPara(wr.i+1); }
+function wrAnterior(){ wrIrPara(wr.i-1); }
+
+/* toques: lado esquerdo recua, lado direito avança, manter carregado pausa, deslizar para baixo fecha */
+(function ligarWrapped(){
+  const stage=document.getElementById('wr-stage');
+  if(!stage) return;
+  stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button')) return;
+    wr.pressInicio=performance.now(); wr.pressX=e.clientX; wr.pressY=e.clientY; wr.paused=true;
+  });
+  stage.addEventListener('pointerup',e=>{
+    if(e.target.closest('button')){ wr.paused=false; return; }
+    if(!wr.pressInicio) return;
+    const dur=performance.now()-wr.pressInicio, dy=e.clientY-wr.pressY, dx=e.clientX-wr.pressX;
+    wr.pressInicio=0; wr.paused=false;
+    if(dy>90 && Math.abs(dy)>Math.abs(dx)){ fecharWrapped(); return; }
+    if(Math.abs(dx)>60){ dx<0 ? wrSeguinte() : wrAnterior(); return; }
+    if(dur<280){
+      const r=stage.getBoundingClientRect();
+      (e.clientX-r.left) < r.width*0.33 ? wrAnterior() : wrSeguinte();
+    }
+  });
+  stage.addEventListener('pointercancel',()=>{ wr.pressInicio=0; wr.paused=false; });
+  stage.addEventListener('click',e=>{
+    const anoBtn=e.target.closest('[data-wr-ano]');
+    if(anoBtn){ e.stopPropagation(); abrirWrapped(+anoBtn.dataset.wrAno); return; }
+    const acao=e.target.closest('[data-wr-acao]');
+    if(!acao) return;
+    e.stopPropagation();
+    if(acao.dataset.wrAcao==='fechar') fecharWrapped();
+    else if(acao.dataset.wrAcao==='repetir') wrIrPara(0);
+    else if(acao.dataset.wrAcao==='partilhar') partilharWrapped();
+  });
+  document.addEventListener('keydown',e=>{
+    if(!wr.aberto) return;
+    if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); wrSeguinte(); }
+    else if(e.key==='ArrowLeft'){ e.preventDefault(); wrAnterior(); }
+    else if(e.key==='Escape'){ fecharWrapped(); }
+  });
+})();
+
+/* ---------- imagem partilhável (desenhada à mão num canvas, sem bibliotecas externas) ---------- */
+async function gerarImagemWrapped(){
+  const r=wr.dados;
+  const W=1080,H=1920;
+  const c=document.createElement('canvas'); c.width=W; c.height=H;
+  const x=c.getContext('2d');
+  try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
+  x.fillStyle='#0C0C10'; x.fillRect(0,0,W,H);
+  const rg=x.createRadialGradient(W,0,0,W,0,1100); rg.addColorStop(0,'rgba(143,168,255,0.28)'); rg.addColorStop(1,'rgba(143,168,255,0)');
+  x.fillStyle=rg; x.fillRect(0,0,W,H);
+  const fT="'Sora', 'Inter', sans-serif", fI="'Inter', sans-serif";
+  function cortar(t,max){ t=String(t); while(x.measureText(t).width>max && t.length>1) t=t.slice(0,-2)+'…'; return t; }
+  x.textBaseline='alphabetic';
+  x.fillStyle='#8FA8FF'; x.font=`600 30px ${fI}`; x.fillText('WRAPPED',96,200);
+  x.fillStyle='#F4F3F7'; x.font=`600 220px ${fT}`; x.fillText(String(r.ano),86,420);
+  x.fillStyle='rgba(255,255,255,0.6)'; x.font=`400 40px ${fI}`; x.fillText(cortar(wrNome()+' · Gonçalo Banco app',880),96,500);
+  const linhas=[
+    ['Receitas',wrDin(r.entrou||0)],
+    ['Despesas próprias',wrDin(r.saiuBolso||0)],
+    ['Resultado',(r.liquido>=0?'+':'−')+wrDin(Math.abs(r.liquido||0))],
+    ['Taxa de poupança',r.entrou>0?wrPct(r.taxaPoupanca):'—'],
+    ['Pago pela família',wrDin(r.patrocinadoTotal||0)],
+    ['Saldo 1 jan',wrDin(r.saldoInicio||0)],
+    [r.anoCorrente?'Saldo hoje':'Saldo 31 dez',wrDin(r.saldoFim||0)]
+  ];
+  let y=680;
+  x.strokeStyle='rgba(255,255,255,0.12)'; x.lineWidth=2;
+  x.beginPath(); x.moveTo(96,y-70); x.lineTo(W-96,y-70); x.stroke();
+  linhas.forEach(([l,v],k)=>{
+    x.fillStyle='rgba(255,255,255,0.6)'; x.font=`400 40px ${fI}`; x.fillText(l,96,y);
+    x.fillStyle=k===2?'#8FA8FF':'#F4F3F7'; x.font=`600 52px ${fT}`;
+    const t=cortar(v,520); x.fillText(t,W-96-x.measureText(t).width,y+4);
+    x.beginPath(); x.moveTo(96,y+50); x.lineTo(W-96,y+50); x.stroke();
+    y+=150;
+  });
+  x.fillStyle='rgba(255,255,255,0.4)'; x.font=`400 30px ${fI}`;
+  x.fillText('Calculado com os dados registados na app',96,H-110);
+  return new Promise(res=>c.toBlob(b=>res(b),'image/png'));
+}
+async function partilharWrapped(){
+  try{
+    const blob=await gerarImagemWrapped();
+    if(!blob){ showToast('Não foi possível criar a imagem','⚠️'); return; }
+    const nomeFicheiro=`wrapped-${wr.ano}.png`;
+    const ficheiro=new File([blob],nomeFicheiro,{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[ficheiro]})){
+      try{ await navigator.share({files:[ficheiro],title:`O meu Wrapped ${wr.ano}`}); return; }
+      catch(e){ if(e && e.name==='AbortError') return; }
+    }
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=nomeFicheiro;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    showToast('Imagem do Wrapped guardada','📤');
+  }catch(e){
+    console.error(e);
+    showToast('Não foi possível partilhar','⚠️');
+  }
+}
+
+/* banner na aba Saldos: aparece em dezembro e janeiro (em janeiro mostra o ano anterior) */
+function atualizarBannerWrapped(){
+  const b=document.getElementById('wrapped-banner');
+  if(!b) return;
+  const hoje=new Date(), mes=hoje.getMonth();
+  const anoAlvo = mes===0 ? hoje.getFullYear()-1 : hoje.getFullYear();
+  const anos=wrappedAnosDisponiveis(movimentos);
+  const mostrar=(mes===11||mes===0) && anos.includes(anoAlvo);
+  b.style.display = mostrar ? 'block' : 'none';
+  if(mostrar){
+    b.dataset.ano=anoAlvo;
+    document.getElementById('wb-titulo').textContent=`O teu Wrapped ${anoAlvo} está pronto 🎉`;
+    document.getElementById('wb-sub').textContent = lerJSON('wrappedVisto',null)===anoAlvo ? 'Toca para veres outra vez' : 'Bora ver como correu o teu ano 👀';
+  }
+}
+
 /* ---- arranque ---- */
 try{ renderWallet(); }catch(e){ console.error('renderWallet falhou',e); }
 try{ fillSelects(); }catch(e){ console.error('fillSelects falhou',e); }
@@ -6918,6 +7825,7 @@ try{
   }
 }catch(e){ console.error('esconder dela inicial falhou',e); }
 try{ atualizarEstadoFaceId(); }catch(e){ console.error('estado face id inicial falhou',e); }
+try{ atualizarBannerWrapped(); }catch(e){ console.error('banner resumo anual falhou',e); }
 try{ if(pinSempreAtivo && pinApp){ appBloqueada=true; mostrarEcraBloqueio(); } }catch(e){ console.error('bloqueio inicial falhou',e); }
 try{
   document.getElementById('toggle-relogio').checked=relogioTopoAtivo;
